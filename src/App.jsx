@@ -35,13 +35,18 @@ function App() {
       }}
     >
       <div className="w-full">
+        {/* Form image ke uppar pure jagh le like kii picture ke upar ab frame rakh de hai ab iske uppar hum form build karene */}
         <div className="w-full max-w-md mx-auto border border-gray-60 rounded-lg p-5 backdrop-blur-sm bg-white/30">
+        {/*Ab ye box ban gaya iske andar form yani input elements hoonge */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               convert();
             }}
           >
+            {/*form ke andar sab include hoga */}
+
+            {/*1. "from" ka input box */}
             <div className="w-full mb-1">
               <InputBox
                 label="From"
@@ -52,7 +57,7 @@ function App() {
                 onAmountChange={(amt) => setAmount(amt)}
               />
             </div>
-
+            {/*2.swap button */}
             <div className="relative w-full h-0.5">
               <button
                 type="button"
@@ -63,7 +68,7 @@ function App() {
                 swap
               </button>
             </div>
-
+            {/*3. "to" ke input box */}
             <div className="w-full mt-1 mb-4">
               <InputBox
                 label="To"
@@ -74,16 +79,19 @@ function App() {
                 amountDisable={true}
               />
             </div>
-
+            {/* 4.Convert ka button */}
             <button
               type="submit"
               className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg"
             >
               Convert {from.toUpperCase()} → {to.toUpperCase()}
+              
             </button>
+
           </form>
         </div>
       </div>
+
     </div>
   );
 }
